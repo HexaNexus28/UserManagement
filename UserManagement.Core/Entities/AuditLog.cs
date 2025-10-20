@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
 
 namespace UserManagement.Core.Entities
 {
-    [Table("Audilogs")]
+    [Table("AuditLogs")]
     public class AuditLog
     {
         [Key]
@@ -18,25 +17,30 @@ namespace UserManagement.Core.Entities
 
         [Required]
         [StringLength(50)]
-        public string Action {  get; set; } = string.Empty;
+        public string Action { get; set; } = string.Empty;
 
         [Required]
         [StringLength(50)]
         public string EntityName { get; set; } = string.Empty;
+
         public int EntityId { get; set; }
+
         public int? UserId { get; set; }
 
         [ForeignKey("UserId")]
         public virtual User? User { get; set; }
 
-        public string OldValues = string.Empty;
+        [Column(TypeName = "nvarchar(max)")]
+        public string? OldValues { get; set; }
 
-        [Column(TypeName ="nvarchar(max")]
-        public string NewValues = string.Empty;
-        public DateTime Timestamp;
+        [Column(TypeName = "nvarchar(max)")]
+        public string? NewValues { get; set; }
 
-        [StringLength(50)]
-        public string? IpAddress = string.Empty;
+        public DateTime Timestamp { get; set; }
 
+        [StringLength(45)]
+        public string? IpAddress { get; set; }
     }
+
+
 }

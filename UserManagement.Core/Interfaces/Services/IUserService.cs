@@ -6,8 +6,15 @@ using System.Threading.Tasks;
 using UserManagement.Core.DTOs.Request;
 using UserManagement.Core.DTOs.Response;
 
+
+
+
 namespace UserManagement.Core.Interfaces.Services
 {
+    /// <summary>
+    /// Interface pour la logique métier des utilisateurs
+    /// Orchestration entre les repositories et l'API
+    /// </summary>
     public interface IUserService
     {
         // ========== Opérations CRUD ==========
@@ -62,7 +69,7 @@ namespace UserManagement.Core.Interfaces.Services
         /// <summary>
         /// Vérifie la force d'un mot de passe
         /// </summary>
-      //  Task<ApiResponse<PasswordStrengthDto>> CheckPasswordStrengthAsync(string password);
+        Task<ApiResponse<PasswordStrengthDto>> CheckPasswordStrengthAsync(string password);
 
         // ========== Gestion des comptes ==========
 
@@ -142,7 +149,7 @@ namespace UserManagement.Core.Interfaces.Services
         /// <summary>
         /// Importe des utilisateurs depuis un CSV
         /// </summary>
-       // Task<ApiResponse<ImportResultDto>> ImportUsersFromCSVAsync(Stream csvStream);
+        Task<ApiResponse<ImportResultDto>> ImportUsersFromCSVAsync(Stream csvStream);
 
         // ========== Statistiques ==========
 
@@ -154,7 +161,6 @@ namespace UserManagement.Core.Interfaces.Services
         /// <summary>
         /// Obtient le tableau de bord admin
         /// </summary>
-      //  Task<ApiResponse<AdminDashboardDto>> GetAdminDashboardAsync();
-
+        Task<ApiResponse<AdminDashboardDto>> GetAdminDashboardAsync();
     }
 }

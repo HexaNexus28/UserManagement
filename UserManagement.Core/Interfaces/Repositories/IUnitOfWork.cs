@@ -6,15 +6,20 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Core.Interfaces.Repositories
 {
-   public  interface IUnitOfWork : IDisposable
+    // <summary>
+    /// Interface pour le pattern Unit of Work
+    /// Coordonne le travail de plusieurs repositories
+    /// </summary>
+    public interface IUnitOfWork : IDisposable
     {
         IUserRepository Users { get; }
-       // IRoleRepository Roles { get; }
-       // IAuditLogRepository AuditLogs { get; }
+        IRoleRepository Roles { get; }
+        IAuditLogRepository AuditLogs { get; }
 
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
         Task CommitTransactionAsync();
         Task RollbackTransactionAsync();
     }
+
 }

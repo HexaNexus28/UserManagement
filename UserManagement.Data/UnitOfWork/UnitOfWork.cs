@@ -1,33 +1,32 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+// Chemin : UserManagement.Data/UnitOfWork/UnitOfWork.cs
+
+using Microsoft.EntityFrameworkCore.Storage;
 using UserManagement.Core.Interfaces.Repositories;
 using UserManagement.Data.Context;
 using UserManagement.Data.Repositories;
 
 namespace UserManagement.Data.UnitOfWork
 {
+    /// <summary>
+    /// Implémentation du pattern Unit of Work
+    /// Gère les transactions et coordonne les repositories
+    /// </summary>
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly AppDbContext _context;
+        private readonly ApplicationDbContext _context;
         private IDbContextTransaction? _transaction;
 
-        // Repositories lazy loading 
+        // Repositories lazy loading
         private IUserRepository? _userRepository;
         private IRoleRepository? _roleRepository;
         private IAuditLogRepository? _auditLogRepository;
 
-        public UnitOfWork(AppDbContext context)
+        public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        /// <summary> 
-        /// Accès au repository Users (création lazy) 
-        /// </summary> 
         public IUserRepository Users
         {
             get
@@ -37,10 +36,7 @@ namespace UserManagement.Data.UnitOfWork
             }
         }
 
-        /// <summary> 
-        /// Accès au repository Roles (création lazy) 
-        /// </summary> 
-      /*  public IRoleRepository Roles
+        public IRoleRepository Roles
         {
             get
             {
@@ -49,9 +45,6 @@ namespace UserManagement.Data.UnitOfWork
             }
         }
 
-        /// <summary> 
-        /// Accès au repository AuditLogs (création lazy) 
-        /// </summary> 
         public IAuditLogRepository AuditLogs
         {
             get
@@ -60,27 +53,17 @@ namespace UserManagement.Data.UnitOfWork
                 return _auditLogRepository;
             }
         }
-      */
-        /// <summary> 
-        /// Sauvegarde tous les changements en attente 
-        /// </summary> 
+
         public async Task<int> SaveChangesAsync()
         {
             return await _context.SaveChangesAsync();
         }
 
-        /// <summary> 
-        /// Démarre une transaction 
-        /// </summary> 
         public async Task BeginTransactionAsync()
         {
-            _transaction = await
-_context.Database.BeginTransactionAsync();
+            _transaction = await _context.Database.BeginTransactionAsync();
         }
 
-        /// <summary> 
-        /// Valide la transaction 
-        /// </summary> 
         public async Task CommitTransactionAsync()
         {
             if (_transaction != null)
@@ -91,9 +74,6 @@ _context.Database.BeginTransactionAsync();
             }
         }
 
-        /// <summary> 
-        /// Annule la transaction 
-        /// </summary> 
         public async Task RollbackTransactionAsync()
         {
             if (_transaction != null)
@@ -104,9 +84,6 @@ _context.Database.BeginTransactionAsync();
             }
         }
 
-        /// <summary> 
-        /// Libère les ressources 
-        /// </summary> 
         public void Dispose()
         {
             Dispose(true);
@@ -123,3 +100,4 @@ _context.Database.BeginTransactionAsync();
         }
     }
 }
+

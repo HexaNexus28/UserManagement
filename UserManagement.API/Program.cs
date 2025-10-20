@@ -1,27 +1,59 @@
 using Microsoft.EntityFrameworkCore;
 using UserManagement.Business.Services;
+using UserManagement.Core.Interfaces.Repositories;
 using UserManagement.Core.Interfaces.Services;
 using UserManagement.Core.Mappings;
 using UserManagement.Data.Context;
+using UserManagement.Data.Repositories;
+using UserManagement.Data.UnitOfWork;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Configuration de la connexion à la base de données 
-builder.Services.AddDbContext<AppDbContext>(options =>
+// Configuration de la base de données
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        // Récupère la chaîne de connexion depuis appsettings.json 
         builder.Configuration.GetConnectionString("DefaultConnection"),
-        // Configure les options SQL Server 
-        sqlServerOptions =>
-sqlServerOptions.MigrationsAssembly("UserManagement.Data"))
-    // Active les logs détaillés en développement 
-    .EnableSensitiveDataLogging(builder.Environment.IsDevelopment())
-    .EnableDetailedErrors(builder.Environment.IsDevelopment()));
+       b=>b.MigrationsAssembly("UserManagement.API")));
 
-// 2. Configuration CORS (Cross-Origin Resource Sharing) 
+// Injection des dépendances - Repositories
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IUserRepository,UserRepository>();
+builder.Services.AddScoped<IRoleRepository,RoleRepository>();
+builder.Services.AddScoped<IAuditLogRepository,AuditLogRepository>();
+builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
+
+// Injection des dépendances - Services
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+
+// Configuration AutoMapper
+
+builder.Services.AddAutoMapper(
+    typeof(Program).Assembly,
+    typeof(UserMappingProfile).Assembly,
+      typeof(RoleMappingProfile).Assembly
+);
+
+// Configuration des Controllers
+builder.Services.AddControllers();
+
+// Configuration Swagger/OpenAPI
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "UserManagement API",
+        Version = "v1",
+        Description = "API pour la gestion des utilisateurs"
+    });
+});
+
+// CORS (permettre toutes les origines en développement)
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll",
+    options.AddPolicy("DevelopmentPolicy",
         builder =>
         {
             builder.AllowAnyOrigin()
@@ -29,26 +61,30 @@ builder.Services.AddCors(options =>
                    .AllowAnyHeader();
         });
 });
-// Enregistrement des services Business 
-//builder.Services.AddScoped<IUserService, UserService>();
-//builder.Services.AddScoped<IAuthService, AuthService>();
-// Configuration d'AutoMapper 
-//builder.Services.AddAutoMapper(typeof(UserMappingProfile));
 
-// 3. Ajouter les contrôleurs 
-builder.Services.AddControllers();
+// Health Checks simple (sans dépendance EntityFrameworkCore)
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
-// 4. Configuration du pipeline HTTP 
+// Configuration du pipeline HTTP
 if (app.Environment.IsDevelopment())
 {
-    app.UseDeveloperExceptionPage();
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "UserManagement API v1");
+        c.RoutePrefix = string.Empty; // Swagger à la racine
+    });
+    app.UseCors("DevelopmentPolicy");
 }
 
-app.UseCors("AllowAll");
-app.UseRouting();
+app.UseHttpsRedirection();
+
 app.UseAuthorization();
 app.MapControllers();
+
+// Health check simple
+app.MapHealthChecks("/health");
 
 app.Run();

@@ -1,72 +1,56 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using UserManagement.Core.Entities;
 using UserManagement.Core.Interfaces.Repositories;
 using UserManagement.Data.Context;
 
 namespace UserManagement.Data.Repositories
 {
-  /*  public class AuditLogRepository : GenericRepository<AuditLog>,IAuditLogRepository
+    public class AuditLogRepository : GenericRepository<AuditLog>, IAuditLogRepository
     {
-        public AuditLogRepository(AppDbContext context) :
-base(context)
+        private readonly ApplicationDbContext _context;
+
+        public AuditLogRepository(ApplicationDbContext context) : base(context)
         {
+            _context = context;
         }
 
-        /// <summary> 
-        /// Récupère les logs d'audit d'un utilisateur 
-        /// </summary> 
-        public async Task<IEnumerable<AuditLog>>
-GetByUserIdAsync(int userId)
+        public async Task<IEnumerable<AuditLog>> GetByUserIdAsync(int userId)
         {
-            return await _dbSet
-                .Where(a => a.UserId == userId)
-                .OrderByDescending(a => a.Timestamp).ToListAsync();
-        }
-
-        /// <summary> 
-        /// Récupère les logs d'une entité spécifique 
-        /// </summary> 
-        public async Task<IEnumerable<AuditLog>>
-GetByEntityAsync(string entityName, int entityId)
-        {
-            return await _dbSet
-                .Where(a => a.EntityName == entityName && a.EntityId == entityId)
-                .OrderByDescending(a => a.Timestamp).ToListAsync();
-        }
-
-        /// <summary> 
-        /// Récupère les logs dans une plage de dates 
-        /// </summary> 
-        public async Task<IEnumerable<AuditLog>>
-GetByDateRangeAsync(DateTime startDate, DateTime endDate)
-        {
-            return await _dbSet
-                .Where(a => a.Timestamp >= startDate && a.Timestamp
-<= endDate)
-                .OrderByDescending(a => a.Timestamp)
+            return await _context.AuditLogs
+                .Where(log => log.UserId == userId)
+                .OrderByDescending(log => log.Timestamp)
                 .ToListAsync();
         }
 
-        /// <summary> 
-        /// Récupère les logs récents 
-        /// </summary> 
-        public async Task<IEnumerable<AuditLog>>
-GetRecentLogsAsync(int count = 100)
+        public async Task<IEnumerable<AuditLog>> GetByEntityAsync(string entityName, int entityId)
         {
-            return await _dbSet
-                .OrderByDescending(a => a.Timestamp)
+            return await _context.AuditLogs
+                .Where(log => log.EntityName == entityName && log.EntityId == entityId)
+                .OrderByDescending(log => log.Timestamp)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<AuditLog>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+        {
+            return await _context.AuditLogs
+                .Where(log => log.Timestamp >= startDate && log.Timestamp <= endDate)
+                .OrderByDescending(log => log.Timestamp)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<AuditLog>> GetRecentLogsAsync(int count = 100)
+        {
+            return await _context.AuditLogs
+                .Include(log => log.User)
+                .OrderByDescending(log => log.Timestamp)
                 .Take(count)
-                .Include(a => a.User)
                 .ToListAsync();
-        
+        }
 
-        /// <summary> 
-        /// Enregistre une action dans les logs 
-        /// </summary> 
         public async Task LogActionAsync(
             string action,
             string entityName,
@@ -84,12 +68,54 @@ GetRecentLogsAsync(int count = 100)
                 UserId = userId,
                 OldValues = oldValues,
                 NewValues = newValues,
-                Timestamp = DateTime.UtcNow,
-                IpAddress = ipAddress
+                IpAddress = ipAddress,
+                Timestamp = DateTime.UtcNow
             };
 
-            await _dbSet.AddAsync(auditLog);
+            await _context.AuditLogs.AddAsync(auditLog);
             await _context.SaveChangesAsync();
         }
-    }*/
+
+        public async Task<IEnumerable<AuditLog>> GetByActionAsync(string action, int limit = 100)
+        {
+            return await _context.AuditLogs
+                .Where(log => log.Action == action)
+                .OrderByDescending(log => log.Timestamp)
+                .Take(limit)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetUserLogCountAsync(int userId)
+        {
+            return await _context.AuditLogs
+                .CountAsync(log => log.UserId == userId);
+        }
+
+        public async Task<int> DeleteOldLogsAsync(DateTime beforeDate)
+        {
+            var oldLogs = await _context.AuditLogs
+                .Where(log => log.Timestamp < beforeDate)
+                .ToListAsync();
+
+            _context.AuditLogs.RemoveRange(oldLogs);
+            await _context.SaveChangesAsync();
+
+            return oldLogs.Count;
+        }
+
+        public async Task<IEnumerable<AuditLog>> SearchLogsAsync(string searchTerm, int limit = 100)
+        {
+            searchTerm = searchTerm.ToLower();
+
+            return await _context.AuditLogs
+                .Where(log =>
+                    log.Action.ToLower().Contains(searchTerm) ||
+                    log.EntityName.ToLower().Contains(searchTerm) ||
+                    (log.OldValues != null && log.OldValues.ToLower().Contains(searchTerm)) ||
+                    (log.NewValues != null && log.NewValues.ToLower().Contains(searchTerm)))
+                .OrderByDescending(log => log.Timestamp)
+                .Take(limit)
+                .ToListAsync();
+        }
+    }
 }

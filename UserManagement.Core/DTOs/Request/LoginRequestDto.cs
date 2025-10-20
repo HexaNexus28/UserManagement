@@ -1,25 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace UserManagement.Core.DTOs.Request
 {
+    /// <summary>
+    /// DTO pour la requête de connexion
+    /// </summary>
     public class LoginRequestDto
-
     {
-        [Required (ErrorMessage ="UserName or Email is required")]
-        [StringLength(100,ErrorMessage ="Email or Username can not Exceed 100")]
-        public string UserNameorEmail { get; set; } = string.Empty;
+        /// <summary>
+        /// Nom d'utilisateur ou email
+        /// </summary>
+        [Required(ErrorMessage = "Username or email is required")]
+        public string Username { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Password is required ")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be between 6 and 100 Character")]
+        /// <summary>
+        /// Mot de passe
+        /// </summary>
+        [Required(ErrorMessage = "Password is required")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Indique si l'utilisateur veut rester connecté
+        /// </summary>
         public bool RememberMe { get; set; } = false;
-        public string? IpAdresss { get; set; }
     }
 }

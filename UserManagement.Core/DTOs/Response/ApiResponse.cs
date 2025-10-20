@@ -6,21 +6,55 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Core.DTOs.Response
 {
-   public class ApiResponse<T>
+    /// <summary>
+    /// Réponse API standardisée pour toutes les requêtes
+    /// Utilise le pattern générique pour typer les données
+    /// </summary>
+    /// <typeparam name="T">Type des données retournées</typeparam>
+    public class ApiResponse<T>
     {
+        /// <summary>
+        /// Indique si l'opération a réussi
+        /// </summary>
         public bool Success { get; set; }
+        /// <summary>
+        /// Message descriptif du résultat
+        /// </summary>
         public string Message { get; set; } = string.Empty;
-
+        /// <summary>
+        /// Les données retournées (null si erreur)
+        /// </summary>
         public T? Data { get; set; }
+        /// <summary>
+        /// Liste des erreurs (vide si succès)
+        /// </summary>
         public List<string> Errors { get; set; } = new();
-
-        public Dictionary<string, List<string>> ValidationErrors { get; set; } = new();
+        /// <summary>
+        /// Détails des erreurs de validation par champ
+        /// </summary>
+        public Dictionary<string, List<string>> ValidationErrors
+        {
+            get; set;
+        } = new();
+        /// <summary>
+        /// Code de statut HTTP
+        /// </summary>
         public int StatusCode { get; set; }
+        /// <summary>
+        /// Timestamp de la réponse
+        /// </summary>
         public DateTime Timestamp { get; set; } = DateTime.UtcNow;
-
-        public string TraceId { get; set; } = Guid.NewGuid().ToString();
-
-        public static ApiResponse<T> SuccessResponse(T data, string message = "Operation successful")
+        /// <summary>
+        /// ID de traçage pour le debugging
+        /// </summary>
+        public string TraceId { get; set; } =
+       Guid.NewGuid().ToString();
+        // Méthodes factory pour faciliter la création
+        /// <summary>
+        /// Crée une réponse de succès
+        /// </summary>
+        public static ApiResponse<T> SuccessResponse(T data, string
+message = "Operation successful")
         {
             return new ApiResponse<T>
             {
@@ -30,7 +64,11 @@ namespace UserManagement.Core.DTOs.Response
                 Data = data
             };
         }
-        public static ApiResponse<T> CreatedResponse(T data, string message = "Resource created successfully")
+        /// <summary>
+        /// Crée une réponse de création (201)
+        /// </summary>
+        public static ApiResponse<T> CreatedResponse(T data, string
+       message = "Resource created successfully")
         {
             return new ApiResponse<T>
             {
@@ -40,7 +78,11 @@ namespace UserManagement.Core.DTOs.Response
                 Data = data
             };
         }
-        public static ApiResponse<T> ErrorResponse(string message, int statusCode = 400, List<string>? errors = null)
+        /// <summary>
+        /// Crée une réponse d'erreur
+        /// </summary>
+        public static ApiResponse<T> ErrorResponse(string message,
+       int statusCode = 400, List<string>? errors = null)
         {
             return new ApiResponse<T>
             {
@@ -50,7 +92,12 @@ namespace UserManagement.Core.DTOs.Response
                 Errors = errors ?? new List<string>()
             };
         }
-        public static ApiResponse<T> ValidationErrorResponse(Dictionary<string, List<string>> validationErrors)
+        /// <summary>
+        /// Crée une réponse d'erreur de validation
+        /// </summary>
+        public static ApiResponse<T>
+       ValidationErrorResponse(Dictionary<string, List<string>>
+       validationErrors)
         {
             return new ApiResponse<T>
             {
@@ -60,7 +107,11 @@ namespace UserManagement.Core.DTOs.Response
                 ValidationErrors = validationErrors
             };
         }
-        public static ApiResponse<T> NotFoundResponse(string message = "Resource not found")
+        /// <summary>
+        /// Crée une réponse Not Found
+        /// </summary>
+        public static ApiResponse<T> NotFoundResponse(string message
+       = "Resource not found")
         {
             return new ApiResponse<T>
             {
@@ -69,7 +120,11 @@ namespace UserManagement.Core.DTOs.Response
                 Message = message
             };
         }
-        public static ApiResponse<T> UnauthorizedResponse(string message = "Unauthorized access")
+        /// <summary>
+        /// Crée une réponse Unauthorized
+        /// </summary>
+        public static ApiResponse<T> UnauthorizedResponse(string
+       message = "Unauthorized access")
         {
             return new ApiResponse<T>
             {
@@ -78,6 +133,5 @@ namespace UserManagement.Core.DTOs.Response
                 Message = message
             };
         }
-
-        }
     }
+}
