@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserManagement.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5731bb41b489797bbaeb61e1204fb5b00afee0d2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+17f37f96f8295565ad2a43fd38f07e7964187e06")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserManagement.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserManagement.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

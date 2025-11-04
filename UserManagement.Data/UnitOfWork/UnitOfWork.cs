@@ -21,6 +21,7 @@ namespace UserManagement.Data.UnitOfWork
         private IUserRepository? _userRepository;
         private IRoleRepository? _roleRepository;
         private IAuditLogRepository? _auditLogRepository;
+        private IInscriptionRepository? _inscriptionRepository;
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -51,6 +52,15 @@ namespace UserManagement.Data.UnitOfWork
             {
                 _auditLogRepository ??= new AuditLogRepository(_context);
                 return _auditLogRepository;
+            }
+        }
+
+        public IInscriptionRepository Inscriptions
+        {
+            get
+            {
+                _inscriptionRepository ??= new InscriptionRepository(_context);
+                return _inscriptionRepository;
             }
         }
 

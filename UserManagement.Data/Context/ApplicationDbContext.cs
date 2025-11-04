@@ -22,6 +22,8 @@ using UserManagement.Core.Entities;
             public DbSet<Role> Roles { get; set; }
             public DbSet<AuditLog> AuditLogs { get; set; }
 
+            public DbSet<Inscription> Inscriptions { get; set; }
+
             // Configuration du modèle avec Fluent API
             protected override void OnModelCreating(ModelBuilder modelBuilder)
             {
@@ -31,12 +33,98 @@ using UserManagement.Core.Entities;
                 ConfigureUser(modelBuilder);
                 ConfigureRole(modelBuilder);
                 ConfigureAuditLog(modelBuilder);
-
-                // Insertion de données initiales
-                SeedData(modelBuilder);
+                ConfigureInscription(modelBuilder);
+                ConfigureEvenement(modelBuilder); 
+                ConfigureAdresse(modelBuilder);
+            // Insertion de données initiales
+            SeedData(modelBuilder);
             }
 
-            private void ConfigureUser(ModelBuilder modelBuilder)
+
+        //Partie de Pierre 
+
+        private void ConfigureInscription(ModelBuilder modelBuilder)
+        {
+            var entity = modelBuilder.Entity<Inscription>();
+
+            entity.HasKey(u => u.Id);
+
+            entity.Property(u => u.DateInscription)
+                  .IsRequired();
+
+            entity.Property(u => u.MontantPaye)
+                  .IsRequired();
+
+            
+            entity.HasOne(u => u.Evenement)
+                 .WithMany(at => at.Inscriptions)
+                 .HasForeignKey(at => at.EvenementId);
+            entity.HasOne(u => u.User)
+                 .WithMany(at => at.Inscriptions)
+                 .HasForeignKey(at => at.UserId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(u => u.Billets)
+                .WithOne(at=>at.Inscription)
+                .HasForeignKey(at => at.InscriptionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+        }
+        private void ConfigureEvenement(ModelBuilder modelBuilder)
+        {
+            var entity = modelBuilder.Entity<Evenement>();
+
+            entity.HasKey(u => u.Id);
+
+           
+
+            entity.Property(u => u.DateDebut)
+                  .IsRequired();
+
+
+            entity.HasOne(u => u.Organisateur)
+                 .WithMany(at => at.Evenements)
+                 .HasForeignKey(at => at.OrganisateurId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(u => u.Adress)
+                 .WithOne(at => at.Evenement) 
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(u => u.Category)
+               .WithMany(at => at.Evenements)
+               .HasForeignKey(at => at.CategoryId);
+
+            entity.HasMany(u => u.Commentaires)
+                .WithOne(at => at.Evenement)
+                .HasForeignKey(at => at.EventId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+       
+            entity.HasMany(u => u.Inscriptions)
+                .WithOne(at => at.Evenement)
+                .HasForeignKey(at => at.EvenementId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+        private void ConfigureAdresse(ModelBuilder modelBuilder)
+        {
+            var entity = modelBuilder.Entity<Adress>();
+
+            entity.HasKey(u => u.Id);
+
+            entity.HasOne(u => u.Evenement)
+                 .WithOne(at => at.Adress)
+                 .OnDelete(DeleteBehavior.Restrict); ;
+                 
+            entity.HasOne(u => u.User)
+                 .WithMany(at => at.Adresses)
+                 .HasForeignKey(at => at.UserId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+           
+
+        }
+        private void ConfigureUser(ModelBuilder modelBuilder)
             {
                 modelBuilder.Entity<User>(entity =>
                 {
@@ -56,7 +144,15 @@ using UserManagement.Core.Entities;
                         .HasForeignKey(u => u.RoleId)    // Via RoleId
                         .OnDelete(DeleteBehavior.Restrict); // Empêcher la suppression en cascade
 
-                    // Valeur par défaut pour CreatedAt
+                    entity.HasMany(u => u.Evenements)           // Un User a un Role
+                       .WithOne(r => r.Organisateur)          // Un Role a plusieurs Users
+                       .HasForeignKey(u => u.OrganisateurId)    // Via RoleId
+                       .OnDelete(DeleteBehavior.Restrict);
+
+                    entity.HasMany(u => u.Billets)           // Un User a un Role
+                     .WithOne(r => r.User)          // Un Role a plusieurs Users
+                     .HasForeignKey(u => u.UserId)    // Via RoleId
+                     .OnDelete(DeleteBehavior.Restrict);
                     entity.Property(u => u.CreatedAt)
                         .HasDefaultValueSql("GETUTCDATE()");
 

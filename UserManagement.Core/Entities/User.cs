@@ -174,7 +174,11 @@ namespace UserManagement.Core.Entities
         /// Collection des logs d'audit de cet utilisateur
         /// </summary>
         public virtual ICollection<AuditLog>? AuditLogs { get; set; }
+        public virtual ICollection<Adress>? Adresses { get; set; }
+        public virtual ICollection<Inscription>? Inscriptions { get; set; }
 
+        public virtual ICollection<Evenement>? Evenements { get; set; }
+        public virtual ICollection<Billet>? Billets { get; set; }
         #endregion
 
         #region Constructeur

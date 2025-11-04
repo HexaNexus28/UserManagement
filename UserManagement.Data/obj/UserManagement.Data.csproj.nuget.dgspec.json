@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Data\\UserManagement.Data.csproj": {}
+    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Data\\UserManagement.Data.csproj": {}
   },
   "projects": {
-    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj": {
+    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj",
+        "projectUniqueName": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj",
         "projectName": "UserManagement.Core",
-        "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj",
+        "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj",
         "packagesPath": "C:\\Users\\peter\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\obj\\",
+        "outputPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -84,14 +84,14 @@
         }
       }
     },
-    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Data\\UserManagement.Data.csproj": {
+    "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Data\\UserManagement.Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Data\\UserManagement.Data.csproj",
+        "projectUniqueName": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Data\\UserManagement.Data.csproj",
         "projectName": "UserManagement.Data",
-        "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Data\\UserManagement.Data.csproj",
+        "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Data\\UserManagement.Data.csproj",
         "packagesPath": "C:\\Users\\peter\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Data\\obj\\",
+        "outputPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Data\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -113,8 +113,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj": {
-                "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj"
+              "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj": {
+                "projectPath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj"
               }
             }
           }

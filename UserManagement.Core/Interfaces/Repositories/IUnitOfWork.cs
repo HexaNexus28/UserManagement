@@ -16,6 +16,8 @@ namespace UserManagement.Core.Interfaces.Repositories
         IRoleRepository Roles { get; }
         IAuditLogRepository AuditLogs { get; }
 
+        IInscriptionRepository Inscriptions { get; }
+
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
         Task CommitTransactionAsync();

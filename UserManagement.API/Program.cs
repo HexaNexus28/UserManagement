@@ -20,19 +20,23 @@ builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepositor
 builder.Services.AddScoped<IUserRepository,UserRepository>();
 builder.Services.AddScoped<IRoleRepository,RoleRepository>();
 builder.Services.AddScoped<IAuditLogRepository,AuditLogRepository>();
+builder.Services.AddScoped<IInscriptionRepository,InscriptionRepository>();
 builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
+
 
 // Injection des dépendances - Services
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IInscriptionService,  InscriptionService>();
 
 // Configuration AutoMapper
 
 builder.Services.AddAutoMapper(
     typeof(Program).Assembly,
     typeof(UserMappingProfile).Assembly,
-      typeof(RoleMappingProfile).Assembly
+      typeof(RoleMappingProfile).Assembly,
+      typeof(InscriptionMappingProfile).Assembly
 );
 
 // Configuration des Controllers
@@ -71,11 +75,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "UserManagement API v1");
-        c.RoutePrefix = string.Empty; // Swagger à la racine
-    });
+    app.UseSwaggerUI();
     app.UseCors("DevelopmentPolicy");
 }
 

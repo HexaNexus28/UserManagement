@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "6pxhNHIPJH4=",
+  "dgSpecHash": "gx5KWFfvdVk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UsermanagementCorrect\\UserManagement.Core\\UserManagement.Core.csproj",
+  "projectFilePath": "C:\\Users\\peter\\OneDrive - Groupe ESIEA\\S4\\TP\\UserManagementBack\\UserManagement.Core\\UserManagement.Core.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\peter\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\peter\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
